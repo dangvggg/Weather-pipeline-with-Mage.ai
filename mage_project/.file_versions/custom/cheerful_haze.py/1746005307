@@ -1,0 +1,63 @@
+from sklearn.ensemble import RandomForestRegressor
+import streamlit as st
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+if 'custom' not in globals():
+    from mage_ai.data_preparation.decorators import custom
+if 'test' not in globals():
+    from mage_ai.data_preparation.decorators import test
+
+
+@custom
+def transform_custom(data, *args, **kwargs):
+    """
+    args: The output from any upstream parent blocks (if applicable)
+
+    Returns:
+        Anything (e.g. data frame, dictionary, array, int, str, etc.)
+    """
+    # Specify your custom logic here
+    df = pd.DataFrame(data)
+
+    df['name'] = df['name'].astype('category').cat.codes  # Encode city names
+
+    X = df[['humidity', 'wind_speed','wind_deg','wind_gust', 'name']]  # Features
+    y = df['temperature']  # Target
+
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+    # Train a Random Forest model
+    rf_model = RandomForestRegressor(n_estimators=100, random_state=42)
+    rf_model.fit(X_train, y_train)
+
+    # Predict and evaluate
+    y_pred = rf_model.predict(X_test)
+    mse = mean_squared_error(y_test, y_pred)
+    print(f"Random Forest Mean Squared Error: {mse}")
+
+
+    st.title("Weather Prediction Dashboard")
+
+# Select a city
+    selected_city = st.selectbox("Select a City", df['name'])
+
+    # Filter data for the selected city
+    city_data = df[df['name'] == selected_city]
+
+    # Plot temperature trends
+    st.line_chart(city_data.set_index('Date')['temperature'])
+
+    # Display summary stats
+    st.write(city_data.describe())
+
+@test
+def test_output(output, *args) -> None:
+    """
+    Template code for testing the output of the block.
+    """
+    assert output is not None, 'The output is undefined'

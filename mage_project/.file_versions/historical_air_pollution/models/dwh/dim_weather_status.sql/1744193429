@@ -1,0 +1,12 @@
+{{ config(materialized='incremental') }}
+
+select 
+    weather_id,
+    main,
+    description,
+    icon
+from datalake.refined.weather_refined
+
+{% if is_incremental() %}
+where weather_id > (select max(weather_id) from {{ this }})
+{% endif %}

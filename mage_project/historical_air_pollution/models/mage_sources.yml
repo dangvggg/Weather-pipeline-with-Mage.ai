@@ -1,0 +1,42 @@
+sources:
+- description: Dataframes Mage upstream blocks
+  loader: mage
+  name: mage_historical_air_pollution
+  schema: refined
+  tables:
+  - description: Dataframe for block `air_to_bigquery_partitioned_clustered` of the
+      `historical_load` mage pipeline.
+    identifier: mage_historical_load_air_to_bigquery_partitioned_clustered
+    meta:
+      block_uuid: air_to_bigquery_partitioned_clustered
+      pipeline_uuid: historical_load
+    name: historical_load_air_to_bigquery_partitioned_clustered
+  - description: Dataframe for block `air_to_bigquery_partitioned_clustered` of the
+      `from_api_to_final_bigquery` mage pipeline.
+    identifier: mage_from_api_to_final_bigquery_air_to_bigquery_partitioned_clustered
+    meta:
+      block_uuid: air_to_bigquery_partitioned_clustered
+      pipeline_uuid: from_api_to_final_bigquery
+    name: from_api_to_final_bigquery_air_to_bigquery_partitioned_clustered
+  - description: Dataframe for block `idyllic_herbalist` of the `golden_cloud` mage
+      pipeline.
+    identifier: mage_golden_cloud_idyllic_herbalist
+    meta:
+      block_uuid: idyllic_herbalist
+      pipeline_uuid: golden_cloud
+    name: golden_cloud_idyllic_herbalist
+  - description: Dataframe for block `pollution_parquet` of the `weather_pollution`
+      mage pipeline.
+    identifier: mage_weather_pollution_pollution_parquet
+    meta:
+      block_uuid: pollution_parquet
+      pipeline_uuid: weather_pollution
+    name: weather_pollution_pollution_parquet
+  - description: Dataframe for block `weather_parquet` of the `weather_pollution`
+      mage pipeline.
+    identifier: mage_weather_pollution_weather_parquet
+    meta:
+      block_uuid: weather_parquet
+      pipeline_uuid: weather_pollution
+    name: weather_pollution_weather_parquet
+version: 2

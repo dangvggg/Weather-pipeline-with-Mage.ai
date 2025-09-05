@@ -1,0 +1,5 @@
+os 
+minio
+pyarrow
+pyiceberg[s3fs,hive]
+trino

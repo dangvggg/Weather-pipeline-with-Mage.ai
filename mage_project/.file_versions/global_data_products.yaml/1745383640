@@ -1,0 +1,9 @@
+training_set:
+  object_type: pipeline
+  object_uuid: ml
+  outdated_after:
+    seconds: 600
+  repo_path: /home/src/mage_project
+  settings:
+    build:
+      partitions: 1

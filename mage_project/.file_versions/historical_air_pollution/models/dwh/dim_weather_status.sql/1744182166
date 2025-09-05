@@ -1,0 +1,8 @@
+{{ config(materialized='table') }}
+
+select 
+    weather_id ,
+    main ,
+    description ,
+    icon
+from datalake.refined.weather_refined

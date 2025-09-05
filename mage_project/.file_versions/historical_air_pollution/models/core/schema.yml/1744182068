@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: dim_location
+    description: ""
+    columns:
+      - name: city_id
+        data_type: integer
+        description: ""
+
+      - name: city_name
+        data_type: varchar
+        description: ""
+
+      - name: country
+        data_type: varchar
+        description: ""
+
+      - name: timezone
+        data_type: integer
+        description: ""
+
+      - name: lat
+        data_type: double
+        description: ""
+
+      - name: lon
+        data_type: double
+        description: ""
+
+      - name: population
+        data_type: integer
+        description: ""
+  
+  - name: dim_weather_status
+    description: ""
+    columns:
+      - name: weather_id
+        data_type: integer
+        description: ""
+        tests:
+          - unique
+          - not_null
+      
+      - name: main
+        data_type: varchar
+        description: ""
+      
+      - name: description
+        data_type: varchar
+        description: ""
+      
+      - name: icon
+        data_type: varchar
+        description: ""

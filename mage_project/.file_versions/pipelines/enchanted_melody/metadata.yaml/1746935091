@@ -1,0 +1,135 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: data_loaders/get_data.py
+  downstream_blocks:
+  - melodic_inventor
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: get_data
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: get_data
+- all_upstream_blocks_executed: false
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - linear
+  - random_forest
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: melodic inventor
+  retry_config: null
+  status: updated
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - get_data
+  uuid: melodic_inventor
+- all_upstream_blocks_executed: false
+  color: teal
+  configuration:
+    file_source:
+      path: custom/random_forest.py
+  downstream_blocks:
+  - dauntless_crystal
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: random_forest
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - melodic_inventor
+  uuid: random_forest
+- all_upstream_blocks_executed: false
+  color: teal
+  configuration:
+    file_source:
+      path: custom/linear.py
+  downstream_blocks:
+  - radiant_frog
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: linear
+  retry_config: null
+  status: updated
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - melodic_inventor
+  uuid: linear
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file_source:
+      path: data_exporters/dauntless_crystal.py
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: dauntless_crystal
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - random_forest
+  uuid: dauntless_crystal
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    file_source:
+      path: data_exporters/radiant_frog.py
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: radiant_frog
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - linear
+  uuid: radiant_frog
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-05-11 03:39:53.486294+00:00'
+data_integration: null
+description: null
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: enchanted melody
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags: []
+type: python
+uuid: enchanted_melody
+variables_dir: /home/src/mage_data/mage_project
+widgets: []

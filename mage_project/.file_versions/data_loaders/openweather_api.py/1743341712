@@ -1,0 +1,33 @@
+import io
+import pandas as pd
+import requests
+if 'data_loader' not in globals():
+    from mage_ai.data_preparation.decorators import data_loader
+if 'test' not in globals():
+    from mage_ai.data_preparation.decorators import test
+
+
+@data_loader
+def load_data_from_api(*args, **kwargs):
+    """
+    Template for loading data from API
+    """
+    input = read_csv(/home/src/vietnam_city.csv)
+    API_KEY = "d702c290d9fe0158abc86e2865b9e023"
+    city = "London"
+
+    weather_url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&units=metric&appid={API_KEY}"
+    pollution_url = f"http://api.openweathermap.org/data/2.5/air_pollution?lat=51.51&lon=-0.13&appid={API_KEY}"
+
+    weather_data = requests.get(weather_url).json()
+    pollution_data = requests.get(pollution_url).json()
+
+    return weather_data,pollution_data
+
+
+@test
+def test_output(output, *args) -> None:
+    """
+    Template code for testing the output of the block.
+    """
+    assert output is not None, 'The output is undefined'

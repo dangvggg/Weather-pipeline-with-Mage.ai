@@ -1,0 +1,12 @@
+my_dbt_project:
+  outputs:
+    dev:
+      type: trino
+      method: none  # Use 'none' for no authentication, or 'password' if authentication is required
+      user: admin   # Change to your Trino username  # Only required if using password authentication
+      host: localhost
+      port: 8080
+      schema: datalake.landing_zone  # Change to your Trino schema
+      database: datalake  # Trino catalog name
+      threads: 4
+  target: dev

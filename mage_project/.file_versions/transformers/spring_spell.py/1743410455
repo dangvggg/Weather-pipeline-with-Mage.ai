@@ -1,0 +1,68 @@
+import pandas as pd
+import io
+from minio import Minio
+from datetime import date
+
+if 'transformer' not in globals():
+    from mage_ai.data_preparation.decorators import transformer
+if 'test' not in globals():
+    from mage_ai.data_preparation.decorators import test
+
+
+@transformer
+def transform(data, *args, **kwargs):
+    """
+    Template code for a transformer block.
+
+    Add more parameters to this function if this block has multiple parent blocks.
+    There should be one parameter for each output variable from each parent block.
+
+    Args:
+        data: The output from the upstream parent block
+        args: The output from any additional upstream blocks (if applicable)
+
+    Returns:
+        Anything (e.g. data frame, dictionary, array, int, str, etc.)
+    """
+    # Specify your transformation logic here
+    client = Minio(
+        endpoint="minio:9000",   
+        access_key="minio",              
+        secret_key="minio123",              
+        secure=False                                 
+    )
+
+    bucket_name = "datalake"
+    today = date.today().strftime("%Y-%m-%d")
+    object_name = f"landing_zone/pollution_{today}.parquet"
+
+    response = client.get_object(bucket_name, object_name)
+    buffer = io.BytesIO(response.read())  # Read data into BytesIO buffer
+
+# # Load Parquet file into a Pandas DataFrame
+    df = pd.read_parquet(buffer)
+# # Display DataFrame
+    df = df.rename(columns={
+    "coord.lon": "coord_lon",
+    "coord.lat": "coord_lat",
+                    main_aqi ,
+    components_co ,
+    components_no ,
+        components_no2 ,
+components_o3 ,
+components_so2 ,
+components_pm2_5,
+components_pm10 ,
+components_nh3 
+})
+
+
+    return 0
+
+
+@test
+def test_output(output, *args) -> None:
+    """
+    Template code for testing the output of the block.
+    """
+    assert output is not None, 'The output is undefined'

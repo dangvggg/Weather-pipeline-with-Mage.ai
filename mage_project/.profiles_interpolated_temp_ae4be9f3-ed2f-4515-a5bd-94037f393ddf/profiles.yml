@@ -1,0 +1,12 @@
+historical_air_pollution:
+  outputs:
+    prod:
+      catalog: datalake
+      host: trino
+      http_scheme: http
+      port: 8080
+      schema: dwh
+      session_properties: {}
+      type: trino
+      user: admin
+  target: prod

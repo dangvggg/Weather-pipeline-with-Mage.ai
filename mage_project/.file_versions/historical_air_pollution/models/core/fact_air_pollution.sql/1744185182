@@ -1,0 +1,15 @@
+{{ config(materialized='table') }}
+
+select
+    city_id integer,
+    dt bigint,
+    aqi integer,
+    co real,
+    nitro_oxide real,
+    no2 real,
+    o3 real,
+    so2 real,
+    pm2_5 real,
+    pm10 real,
+    nh3 real
+from datalake.refined.pollution_refined

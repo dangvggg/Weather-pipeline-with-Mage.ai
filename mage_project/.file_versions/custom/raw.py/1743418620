@@ -1,0 +1,33 @@
+import trino
+
+if 'custom' not in globals():
+    from mage_ai.data_preparation.decorators import custom
+if 'test' not in globals():
+    from mage_ai.data_preparation.decorators import test
+@custom
+def land_to_raw(data):
+    conn = trino.dbapi.connect(
+        host="localhost",  
+        port=8080,         
+        user="admin",      
+        catalog="datalake",
+        schema="raw"  
+        )
+
+    cursor = conn.cursor()
+
+    # cursor.execute("""
+    #     INSERT INTO datalake.raw.pollution_raw
+    #     SELECT * FROM parquet_scan('s3a://datalake/landing_zone/pollution_2025-03-31.parquet')
+    #     """)
+    cursor.execute(""" select * from datalake.landing_zone.tekkadan)
+        """)
+
+    return 0
+
+@test
+def test_output(output, *args) -> None:
+    """
+    Template code for testing the output of the block.
+    """
+    assert output is not None, 'The output is undefined'

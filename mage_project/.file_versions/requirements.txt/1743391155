@@ -1,0 +1,4 @@
+minio
+awswrangler
+pyarrow
+pyiceberg[s3fs,hive]

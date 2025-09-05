@@ -1,0 +1,60 @@
+import pandas as pd
+import requests
+import json
+from minio import Minio
+from mage_ai.data_preparation.shared.secrets import get_secret_value
+import io 
+
+if 'data_exporter' not in globals():
+    from mage_ai.data_preparation.decorators import data_exporter
+
+
+@data_exporter
+def export_data(data, *args, **kwargs):
+    """
+    Exports data to some source.
+
+    Args:
+        data: The output from the upstream parent block
+        args: The output from any additional upstream blocks (if applicable)
+
+    Output (optional):
+        Optionally return any object and it'll be logged and
+        displayed when inspecting the block run.
+    """
+    
+    # Specify your data exporting logic herejson_file = "/home/src/mage_project/data.json"
+    # json_file_path_weather = "/home/src/mage_project/weather_data.json"
+    # with open(json_file_path_weather, "w") as json_file:
+    #     json.dump(data, json_file, indent=4)
+    
+    # df = pd.read_json(json_file_path_weather)
+    # df.columns = df.columns.astype(str)
+    # # Save as Parquet
+    # parquet_file = "/home/src/mage_project/weather_data.parquet"
+    # df.to_parquet(parquet_file, engine="pyarrow")
+    pf = pd.DataFrame(data)
+    pf.columns = pf.columns.astype(str)
+
+    
+    
+    buffer = io.BytesIO()
+    pf.to_parquet(buffer, engine="pyarrow")
+    buffer.seek(0)  # Reset buffer position
+    
+    client = Minio(
+        endpoint='minio:9000',   
+        access_key='minio',              
+        secret_key='minio123',              
+        secure=False                                 
+    )
+
+    bucket_name = "datalake"
+    object_name = "landing_zone/data.parquet"
+    client.put_object(
+        bucket_name, 
+        object_name, 
+        buffer, 
+        length=buffer.getbuffer().nbytes
+        )
+    print(f"✅ File '{object_name}' uploaded to MinIO bucket '{bucket_name}'")

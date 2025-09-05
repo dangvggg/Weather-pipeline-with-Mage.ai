@@ -1,0 +1,11 @@
+demo:
+  target: dev
+  outputs:
+    dev:
+      dbname: xyleviup
+      host: queenie.db.elephantsql.com
+      password: edSrMWH7Mww-lTKpp-jPHX9sYSNLy7LG
+      port: 5432
+      schema: dbt_demo
+      type: postgres
+      user: xyleviup

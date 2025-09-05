@@ -1,0 +1,37 @@
+{{ config(materialized='incremental') }}
+
+select 
+dt as dt,
+visibility as visibility,
+pop as pop,
+dt_txt as dt_txt,
+main_temp as temperature,
+feels_like as feels_like,
+temp_min as temp_min,
+temp_max as temp_max,
+pressure as pressure,
+humidity as humidity,
+cloud_all as cloud_all,
+speed as wind_speed,
+deg as wind_deg,
+gust as wind_gust,
+id as weather_id,
+main as main,
+description as description,
+icon as icon,
+city_id as city_id,
+name as name,
+country as country,
+population as population,
+timezone as timezone,
+sunrise as sunrise,
+sunset as sunset,
+lat as coord_lat,
+lon as coord_lon,
+rain_3h as rain_3h
+from datalake.raw.weather_raw
+
+-- {% if is_incremental() %}
+--   -- Filter to only new or changed rows
+--   and dt > (select max(dt) from {{ this }})
+-- {% endif %}

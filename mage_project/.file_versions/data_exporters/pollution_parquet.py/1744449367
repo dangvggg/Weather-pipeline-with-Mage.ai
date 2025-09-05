@@ -1,0 +1,73 @@
+import pandas as pd
+from sqlalchemy.engine import create_engine
+import requests
+import json
+from minio import Minio
+from mage_ai.data_preparation.shared.secrets import get_secret_value
+import io 
+from datetime import date
+import trino
+if 'data_exporter' not in globals():
+    from mage_ai.data_preparation.decorators import data_exporter
+
+
+@data_exporter
+def export_data(data, *args, **kwargs):
+    """
+    Exports data to some source.
+
+    Args:
+        data: The output from the upstream parent block
+        args: The output from any additional upstream blocks (if applicable)
+
+    Output (optional):
+        Optionally return any object and it'll be logged and
+        displayed when inspecting the block run.
+    """
+    pf = pd.DataFrame(data)
+
+
+    conn = trino.dbapi.connect(
+        host="host.docker.internal",  
+        port=,         
+        user="admin",      
+        catalog="datalake",   
+        schema='raw'     
+    )
+
+    trino_host = 'host.docker.internal'
+    trino_port = '8080'
+    trino_catalog = 'datalake'
+    trino_schema = 'raw'
+    trino_user = 'admin'
+
+    
+    engine = create_engine(f'trino://{trino_user}@{trino_host}:{trino_port}/{trino_catalog}/{trino_schema}')
+    
+    # cursor = conn.cursor()
+    # insert_query = """
+    #     INSERT INTO datalake.raw.pollution_raw (
+    #     lon, lat, dt, aqi, co, nitro_oxide, no2, o3, so2, pm2_5, pm10, nh3, partition_date
+    #     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    #     """
+
+    # for _, row in pf.iterrows():
+    #     cursor.execute(insert_query,  
+    #     (
+    #         row['lon'],
+    #         row['lat'],
+    #         row['dt'],
+    #         row['aqi'],
+    #         row['co'],
+    #         row['nitro_oxide'],
+    #         row['no2'],
+    #         row['o3'],
+    #         row['so2'],
+    #         row['pm2_5'],
+    #         row['pm10'],
+    #         row['nh3'],
+    #         row['partition_date']
+    #     )
+    # )
+
+    print(0)

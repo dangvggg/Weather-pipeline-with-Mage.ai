@@ -1,0 +1,203 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: data_loaders/pollution_input.py
+  downstream_blocks:
+  - spring_spell
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pollution_input
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: pollution_input
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: transformers/weather_column_rename.py
+  downstream_blocks:
+  - weather_parquet
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: weather_column_rename
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - weather_input
+  uuid: weather_column_rename
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: data_exporters/weather_parquet.py
+  downstream_blocks:
+  - idyllic_herbalist
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: weather_parquet
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - weather_column_rename
+  uuid: weather_parquet
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: transformers/spring_spell.py
+  downstream_blocks:
+  - pollution_parquet
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: spring_spell
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - pollution_input
+  uuid: spring_spell
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: data_exporters/pollution_parquet.py
+  downstream_blocks:
+  - idyllic_herbalist
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pollution_parquet
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - spring_spell
+  uuid: pollution_parquet
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - weather_column_rename
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: weather_input
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: weather_input
+- all_upstream_blocks_executed: true
+  color: blue
+  configuration: {}
+  downstream_blocks:
+  - pollution_dbt
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: idyllic herbalist
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - weather_parquet
+  - pollution_parquet
+  uuid: idyllic_herbalist
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    dbt:
+      command: run
+    dbt_profile_target: prod
+    dbt_project_name: historical_air_pollution
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: dbts/pollution_dbt.yaml
+    file_source:
+      path: dbts/pollution_dbt.yaml
+    use_raw_sql: false
+  downstream_blocks:
+  - twilight_ranger
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: yaml
+  name: pollution_dbt
+  retry_config: null
+  status: updated
+  timeout: null
+  type: dbt
+  upstream_blocks:
+  - idyllic_herbalist
+  uuid: pollution_dbt
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    dbt:
+      command: docs
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_source:
+      path: dbts/twilight_ranger.yaml
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: yaml
+  name: twilight ranger
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: dbt
+  upstream_blocks:
+  - pollution_dbt
+  uuid: twilight_ranger
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-04-02 11:16:44.453734+00:00'
+data_integration: null
+description: null
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: golden cloud
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags: []
+type: python
+uuid: golden_cloud
+variables_dir: /home/src/mage_data/mage_project
+widgets: []

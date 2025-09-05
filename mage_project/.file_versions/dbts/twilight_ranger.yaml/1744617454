@@ -1,0 +1,2 @@
+--target prod
+dbt run --exclude weather_refined pollution_refined

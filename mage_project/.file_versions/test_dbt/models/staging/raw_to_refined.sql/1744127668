@@ -1,0 +1,4 @@
+-- models/my_table_model.sql
+
+SELECT *
+FROM datalake.landing_zone.pollution_raw;

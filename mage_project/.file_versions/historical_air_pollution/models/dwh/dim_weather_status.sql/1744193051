@@ -1,0 +1,13 @@
+{{ config(materialized='incremental') }}
+
+select 
+    weather_id ,
+    main ,
+    description ,
+    icon
+from datalake.refined.weather_refined
+
+{% if is_incremental() %}
+  -- Filter to only new or changed rows
+  and weather_id > (select max(weather_id) from {{ this }})
+{% endif %}

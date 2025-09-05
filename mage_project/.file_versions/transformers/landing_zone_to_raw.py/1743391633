@@ -1,0 +1,48 @@
+import pandas as pd
+import s3fs
+if 'transformer' not in globals():
+    from mage_ai.data_preparation.decorators import transformer
+if 'test' not in globals():
+    from mage_ai.data_preparation.decorators import test
+
+
+@transformer
+def transform(data, *args, **kwargs):
+    """
+    Template code for a transformer block.
+
+    Add more parameters to this function if this block has multiple parent blocks.
+    There should be one parameter for each output variable from each parent block.
+
+    Args:
+        data: The output from the upstream parent block
+        args: The output from any additional upstream blocks (if applicable)
+
+    Returns:
+        Anything (e.g. data frame, dictionary, array, int, str, etc.)
+    """
+    parquet_path = "datalake/landing_zone/data_2025-03-31.parquet"
+
+    df = pd.read_parquet(parquet_path, storage_options={
+    "key": "minio",
+    "secret": "minio123",
+    "client_kwargs": {"endpoint_url": "http://localhost:9001"}
+    })
+
+    print(df.head())
+
+    print(df.head())  # Display first few rows
+    return 0   
+     
+
+     
+
+
+
+
+@test
+def test_output(output, *args) -> None:
+    """
+    Template code for testing the output of the block.
+    """
+    assert output is not None, 'The output is undefined'

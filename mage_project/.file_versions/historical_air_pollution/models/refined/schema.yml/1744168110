@@ -1,0 +1,67 @@
+version: 2
+
+sources:
+  - name: raw
+    database: raw
+    schema: datalake
+
+    tables:
+      - name: pollution_raw
+      - name: weather_raw
+
+models:
+  - name: pollution_refined
+    description: "pollution data after change something"
+    columns:
+      - name: lon
+        data_type: double
+        description: ""
+
+      - name: lat
+        data_type: double
+        description: ""
+
+      - name: dt
+        data_type: timestamp
+        description: ""
+
+      - name: aqi
+        data_type: int64
+        description: ""
+        tests: 
+            - accepted_values:
+                values: "{{ var('aqi_values') }}"
+                severity: warn
+                quote: false
+
+      - name: co
+        data_type: real
+        description: ""
+
+      - name: 'no'
+        data_type: real
+        description: ""
+
+      - name: no2
+        data_type: real
+        description: ""
+
+      - name: o3
+        data_type: real
+        description: ""
+
+      - name: so2
+        data_type: real
+        description: ""
+
+      - name: pm2_5
+        data_type: real
+        description: ""
+
+      - name: pm10
+        data_type: real
+        description: ""
+
+      - name: nh3
+        data_type: real
+        description: ""

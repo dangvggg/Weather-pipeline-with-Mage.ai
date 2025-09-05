@@ -1,0 +1,12 @@
+historical_air_pollution:
+  target: prod
+  outputs:
+    prod:
+      type: trino
+      user: admin               # or your Trino username
+      host: trino               # or 'localhost', depending on how you're running Trino
+      port: 8080                # default Trino port
+      catalog: datalake          # assuming you're using Iceberg with MinIO
+      schema: dwh         # replace with your actual schema name
+      http_scheme: http         # or 'https' if TLS is enabled
+      session_properties: {}    # optional

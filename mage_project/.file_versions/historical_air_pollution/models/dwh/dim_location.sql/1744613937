@@ -1,0 +1,15 @@
+{{ config(materialized='incremental') }}
+
+select
+    city_id ,
+    name as city_name ,
+    country ,
+    timezone ,
+    coord_lon as lon ,
+    coord_lat as lat ,
+    population 
+from datalake.refined.weather_refined
+
+{% if is_incremental() %}
+where city_id > (select max(city_id) from {{ this }})
+{% endif %}

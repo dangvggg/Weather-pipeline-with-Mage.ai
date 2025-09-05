@@ -1,0 +1,22 @@
+from typing import Dict, List
+
+if 'custom' not in globals():
+    from mage_ai.data_preparation.decorators import custom
+
+
+@custom
+def models(*args, **kwargs) -> List[Dict[str, str]]:
+    """
+    Returns a list of dictionaries with keys:
+    - 'model_class': full module path (e.g., linear_model.Lasso)
+    - 'block_uuid': short name used for dynamic child block
+    """
+    model_names: str = kwargs.get(
+        'models', 'linear_model.LinearRegression,linear_model.Lasso'
+    )
+    model_list = [model_name.strip() for model_name in model_names.split(',')]
+
+    return [
+        dict(model_class=model, block_uuid=model.split('.')[-1])
+        for model in model_list
+    ]

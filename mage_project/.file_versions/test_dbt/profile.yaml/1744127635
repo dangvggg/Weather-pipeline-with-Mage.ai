@@ -1,0 +1,14 @@
+# ~/.dbt/profiles.yml
+
+test_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: trino
+      user: admin
+      host: localhost
+      port: 8080
+      catalog: datalake       # or hive, or whatever catalog you're using
+      schema: landing_zone    # target schema (like a database or namespace)
+      http_scheme: http      # or https if you're using TLS
+      session_properties: {} # optional

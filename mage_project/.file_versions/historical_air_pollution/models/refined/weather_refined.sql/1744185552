@@ -1,0 +1,37 @@
+{{
+    config(
+        materialized='table'
+    )
+}}
+
+select 
+dt as dt,
+visibility as visibility,
+pop as pop,
+dt_txt as dt_txt,
+main_temp as temperature,
+main_feels_like as feels_like,
+main_temp_min as temp_min,
+main_temp_max as temp_max,
+main_pressure as pressure,
+main_humidity as humidity,
+cloud_all as cloud_all,
+wind_speed as wind_speed,
+wind_deg as wind_deg,
+wind_gust as wind_gust,
+weather_id weather_id,
+main as main,
+description as description,
+icon as icon,
+city_id as city_id,
+name as name,
+country as country,
+population as population,
+timezone as timezone,
+sunrise as sunrise,
+sunset as sunset,
+coord_lat as coord_lat,
+coord_lon as coord_lon,
+rain_3h as rain_3h
+from datalake.raw.weather_raw
+where coord_lat is not null and coord_lon is not null

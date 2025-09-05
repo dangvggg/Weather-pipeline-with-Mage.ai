@@ -1,0 +1,34 @@
+"""
+NOTE: Scratchpad blocks are used only for experimentation and testing out code.
+The code written here will not be executed as part of the pipeline.
+"""
+from sqlalchemy import create_engine
+import pandas as pd
+import matplotlib.pyplot as plt
+
+trino_host = 'host.docker.internal'
+trino_port = '8080'
+trino_catalog = 'datalake'
+trino_schema = 'raw'
+trino_user = 'admin'
+
+    
+engine = create_engine(f'trino://{trino_user}@{trino_host}:{trino_port}/{trino_catalog}/{trino_schema}')
+sql = """
+        SELECT  dt_txt, temperature, humidity, wind_speed, name
+        FROM datalake.refined.weather_refined 
+        where name ='Hung Yen'
+        order by dt_txt
+        limit 50
+    """
+
+df = pd.read_sql(sql, engine)
+
+fig, ax = plt.subplots(figsize=(8, 3))
+ax.plot(df['dt_txt'], df['temperature'], marker='o', label='Temperature (C)')
+ax.set_xticklabels(df['dt_txt'][::4], rotation=45)
+ax.legend()
+ax.grid(True)
+
+# Return the figure so Mage can render it
+fig

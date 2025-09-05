@@ -1,0 +1,4 @@
+-- models/my_table_model.sql
+
+SELECT *
+FROM {{ source('datalake', 'pollution_raw') }}

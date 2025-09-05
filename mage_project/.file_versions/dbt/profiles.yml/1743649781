@@ -1,0 +1,27 @@
+# https://docs.getdbt.com/docs/core/connect-data-platform/profiles.yml
+
+air_pollution_tracking:
+  target: prod
+  outputs:
+    dev:
+      type: trino
+      method: none
+      user: admin
+      password: mypassword
+      host: localhost
+      port: 8080
+      schema: iceberg.default
+      database: iceberg
+      threads: 4
+
+    prod:
+      type: trino
+      method: none
+      user: admin
+      password: mypassword
+      host: localhost
+      port: 8080
+      schema: iceberg.prod
+      database: iceberg
+      threads: 4
+

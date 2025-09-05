@@ -1,0 +1,90 @@
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pickle
+import os
+import pandas as pd
+
+if 'custom' not in globals():
+    from mage_ai.data_preparation.decorators import custom
+if 'test' not in globals():
+    from mage_ai.data_preparation.decorators import test
+
+
+@custom
+def evaluate_and_export(results, *args, **kwargs):
+    """
+    Evaluate model performance in more detail and export the model.
+    
+    Args:
+        results: Dict containing model, predictions, and metrics
+        
+    Returns:
+        dict: Final evaluation report and export status
+    """
+    # Unpack results
+    model = results['model']
+    y_pred = results['predictions']
+    y_test = results['actual']
+    metrics = results['metrics']
+    feature_importance = results['feature_importance']
+    
+    # Create a DataFrame for predictions vs actuals
+    eval_df = pd.DataFrame({
+        'Actual': y_test,
+        'Predicted': y_pred,
+        'Error': y_test - y_pred,
+        'Percent_Error': ((y_test - y_pred) / y_test) * 100
+    })
+    
+    # Generate summary statistics of errors
+    error_stats = eval_df['Error'].describe()
+    percent_error_stats = eval_df['Percent_Error'].describe()
+    
+    print("Error Statistics:")
+    print(error_stats)
+    print("\nPercent Error Statistics:")
+    print(percent_error_stats)
+    
+    # Export the model
+    try:
+        model_dir = 'models'
+        if not os.path.exists(model_dir):
+            os.makedirs(model_dir)
+        
+        model_path = os.path.join(model_dir, 'weather_rf_model.pkl')
+        with open(model_path, 'wb') as f:
+            pickle.dump(model, f)
+        
+        # Export feature importance
+        feature_imp_path = os.path.join(model_dir, 'feature_importance.csv')
+        feature_importance.to_csv(feature_imp_path, index=False)
+        
+        export_status = {
+            'success': True,
+            'model_path': model_path,
+            'feature_importance_path': feature_imp_path
+        }
+    except Exception as e:
+        export_status = {
+            'success': False,
+            'error': str(e)
+        }
+    
+    # Return evaluation results and export status
+    return {
+        'metrics': metrics,
+        'error_stats': {
+            'error': error_stats.to_dict(),
+            'percent_error': percent_error_stats.to_dict()
+        },
+        'top_features': feature_importance.head(10).to_dict(),
+        'export_status': export_status
+    }
+
+
+@test
+def test_output(output, *args) -> None:
+    """
+    Template code for testing the output of the block.
+    """
+    assert output is not None, 'The output is undefined'

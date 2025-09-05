@@ -1,0 +1,51 @@
+import pandas as pd
+import requests
+import json
+from minio import Minio
+from mage_ai.data_preparation.shared.secrets import get_secret_value
+import io 
+from datetime import date
+
+if 'data_exporter' not in globals():
+    from mage_ai.data_preparation.decorators import data_exporter
+
+
+@data_exporter
+def export_data(data, *args, **kwargs):
+    """
+    Exports data to some source.
+
+    Args:
+        data: The output from the upstream parent block
+        args: The output from any additional upstream blocks (if applicable)
+
+    Output (optional):
+        Optionally return any object and it'll be logged and
+        displayed when inspecting the block run.
+    """
+
+    
+
+    
+    
+    # buffer = io.BytesIO()
+    # pf.to_parquet(buffer, engine="pyarrow")
+    # buffer.seek(0) 
+    
+    client = Minio(
+        endpoint='minio:9000',   
+        access_key='minio',              
+        secret_key='minio123',              
+        secure=False                                 
+    )
+    today = date.today().strftime("%Y-%m-%d")
+    bucket_name = "datalake"
+    object_name = f"landing_zone/data_{today}.parquet"
+    client.fput_object(
+        bucket_name, 
+        object_name,
+        data 
+        # data, 
+        # length=buffer.getbuffer().nbytes
+        )
+    print(f"✅ File '{object_name}' uploaded to MinIO bucket '{bucket_name}'")

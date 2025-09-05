@@ -1,0 +1,333 @@
+blocks:
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: data_loaders/pollution_input.py
+  downstream_blocks:
+  - spring_spell
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pollution_input
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: pollution_input
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: transformers/weather_column_rename.py
+  downstream_blocks:
+  - weather_parquet
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: weather_column_rename
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - weather_input
+  uuid: weather_column_rename
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: data_exporters/weather_parquet.py
+  downstream_blocks:
+  - raw_to_refined
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: weather_parquet
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - weather_column_rename
+  uuid: weather_parquet
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: transformers/spring_spell.py
+  downstream_blocks:
+  - pollution_parquet
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: spring_spell
+  retry_config: null
+  status: executed
+  timeout: null
+  type: transformer
+  upstream_blocks:
+  - pollution_input
+  uuid: spring_spell
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_source:
+      path: data_exporters/pollution_parquet.py
+  downstream_blocks:
+  - raw_to_refined
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: pollution_parquet
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - spring_spell
+  uuid: pollution_parquet
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks:
+  - weather_column_rename
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: weather_input
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks: []
+  uuid: weather_input
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    dbt:
+      command: run
+    dbt_profile_target: dev
+    dbt_project_name: historical_air_pollution
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: dbts/raw_to_refined.yaml
+    file_source:
+      path: dbts/raw_to_refined.yaml
+    use_raw_sql: false
+  downstream_blocks:
+  - refined_to_dwh
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: yaml
+  name: raw_to_refined
+  retry_config: null
+  status: executed
+  timeout: null
+  type: dbt
+  upstream_blocks:
+  - pollution_parquet
+  - weather_parquet
+  uuid: raw_to_refined
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    dbt:
+      command: run
+    dbt_profile_target: prod
+    dbt_project_name: historical_air_pollution
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_path: dbts/refined_to_dwh.yaml
+    file_source:
+      path: dbts/refined_to_dwh.yaml
+    use_raw_sql: false
+  downstream_blocks:
+  - get_data
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: yaml
+  name: refined_to_dwh
+  retry_config: null
+  status: executed
+  timeout: null
+  type: dbt
+  upstream_blocks:
+  - raw_to_refined
+  uuid: refined_to_dwh
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    file_path: data_loaders/get_data.py
+    file_source:
+      path: data_loaders/get_data.py
+  downstream_blocks:
+  - linear
+  - random_forest
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: get data
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_loader
+  upstream_blocks:
+  - refined_to_dwh
+  uuid: get_data
+- all_upstream_blocks_executed: true
+  color: pink
+  configuration:
+    file_path: custom/random_forest.py
+    file_source:
+      path: custom/random_forest.py
+  downstream_blocks:
+  - dauntless_crystal
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: random forest
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - get_data
+  uuid: random_forest
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: dauntless crystal
+  retry_config: null
+  status: executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - random_forest
+  uuid: dauntless_crystal
+- all_upstream_blocks_executed: true
+  color: grey
+  configuration:
+    file_path: custom/linear.py
+    file_source:
+      path: custom/linear.py
+  downstream_blocks:
+  - radiant_frog
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: linear
+  retry_config: null
+  status: executed
+  timeout: null
+  type: custom
+  upstream_blocks:
+  - get_data
+  uuid: linear
+- all_upstream_blocks_executed: true
+  color: null
+  configuration: {}
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: python
+  name: radiant frog
+  retry_config: null
+  status: not_executed
+  timeout: null
+  type: data_exporter
+  upstream_blocks:
+  - linear
+  uuid: radiant_frog
+- all_upstream_blocks_executed: true
+  color: null
+  configuration:
+    dbt:
+      command: docs
+    dbt_profile_target: ''
+    dbt_project_name: historical_air_pollution
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_source:
+      path: dbts/illuminated_grass.yaml
+    use_raw_sql: false
+  downstream_blocks:
+  - genuine_echo
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: yaml
+  name: illuminated grass
+  retry_config: null
+  status: updated
+  timeout: null
+  type: dbt
+  upstream_blocks: []
+  uuid: illuminated_grass
+- all_upstream_blocks_executed: false
+  color: null
+  configuration:
+    dbt:
+      command: docs
+    dbt_profile_target: prod
+    dbt_project_name: historical_air_pollution
+    disable_query_preprocessing: false
+    export_write_policy: append
+    file_source:
+      path: dbts/genuine_echo.yaml
+    use_raw_sql: false
+  downstream_blocks: []
+  executor_config: null
+  executor_type: local_python
+  has_callback: false
+  language: yaml
+  name: genuine echo
+  retry_config: null
+  status: failed
+  timeout: null
+  type: dbt
+  upstream_blocks:
+  - illuminated_grass
+  uuid: genuine_echo
+cache_block_output_in_memory: false
+callbacks: []
+concurrency_config: {}
+conditionals: []
+created_at: '2025-04-02 11:16:44.453734+00:00'
+data_integration: null
+description: pipeline for my graduate project
+executor_config: {}
+executor_count: 1
+executor_type: null
+extensions: {}
+name: weather_pollution
+notification_config: {}
+remote_variables_dir: null
+retry_config: {}
+run_pipeline_in_one_process: false
+settings:
+  triggers: null
+spark_config: {}
+tags: []
+type: python
+uuid: weather_pollution
+variables_dir: /home/src/mage_data/mage_project
+widgets: []

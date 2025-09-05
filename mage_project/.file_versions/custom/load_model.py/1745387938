@@ -1,0 +1,18 @@
+from typing import Dict, List, Tuple
+
+if 'custom' not in globals():
+    from mage_ai.data_preparation.decorators import custom
+
+
+@custom
+def models(*args, **kwargs) -> Tuple[List[str], List[Dict[str, str]]]:
+    model_names: str = kwargs.get(
+        'models', 'linear_model.LinearRegression,linear_model.Lasso'
+    )
+    
+    model_list: List[str] = [name.strip() for name in model_names.split(',')]
+    metadata: List[Dict[str, str]] = [
+        {'block_uuid': name.split('.')[-1]} for name in model_list
+    ]
+    
+    return model_list, metadata

@@ -1,0 +1,24 @@
+{{ config(materialized='incremental') }}
+select
+weather_id ,
+city_id ,
+sunrise ,
+sunset ,
+visibility ,
+dt ,
+temperature ,
+feels_like ,
+temp_min ,
+temp_max ,
+pressure ,
+humidity ,
+speed ,
+deg ,
+gust ,
+cloud_all ,
+rain_1h 
+from datalake.refined.weather_refined
+
+{% if is_incremental() %}
+where dt > (select max(dt) from {{ this }})
+{% endif %}

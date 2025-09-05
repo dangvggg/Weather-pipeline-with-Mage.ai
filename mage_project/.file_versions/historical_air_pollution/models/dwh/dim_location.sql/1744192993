@@ -1,0 +1,16 @@
+{{ config(materialized='incremental') }}
+
+select
+    city_id ,
+    name as city_name ,
+    country ,
+    timezone ,
+    coord_lon as lon ,
+    coord_lat as lat ,
+    population 
+from datalake.refined.weather_refined
+
+{% if is_incremental() %}
+  -- Filter to only new or changed rows
+  and dt > (select max(dt) from {{ this }})
+{% endif %}

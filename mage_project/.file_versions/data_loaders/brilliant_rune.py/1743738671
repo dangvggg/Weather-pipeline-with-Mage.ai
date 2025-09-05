@@ -1,0 +1,71 @@
+import io
+import pandas as pd
+import requests
+import datetime
+import pytz
+if 'data_loader' not in globals():
+    from mage_ai.data_preparation.decorators import data_loader
+if 'test' not in globals():
+    from mage_ai.data_preparation.decorators import test
+
+
+@data_loader
+def load_data_from_api(*args, **kwargs):
+    
+    current_time = datetime.datetime.now()
+    current_time_utc = datetime.datetime.now(pytz.utc)
+    unix_time = int(current_time_utc.timestamp()) 
+    history_time = unix_time - 48*60*60
+    
+    API_KEY = "d702c290d9fe0158abc86e2865b9e023"
+    pollution_data_list = []
+
+    input_cities = pd.read_csv("/home/src/mage_project/vietnam_cities.csv")
+    for index, row in input_cities.iterrows():
+        lat = input_cities['lat'][index]
+        lon = input_cities['lng'][index]
+        
+        pollution_url = f"http://api.openweathermap.org/data/2.5/air_pollution/history?lat={lat}&lon={lon}&start={history_time}&end={current_time}&appid={API_KEY}"
+
+        pollution_data = requests.get(pollution_url).json()
+        pollution_list = pollution_data['list']
+
+        pollution_data_list.append(pollution_data)
+
+    pollution_df = pd.json_normalize(pollution_data_list)
+    df_flattened_p = pd.json_normalize(pollution_df['list'].explode()) 
+    pollution_df = pollution_df.drop(columns=['list'])
+    combined_pollution_df = pd.concat([pollution_df, df_flattened_p], axis=1)
+    
+    return combined_pollution_df
+
+@test
+def test_output(output, *args) -> None:
+    """
+    Template code for testing the output of the block.
+    """
+    assert output is not None, 'The output is undefined'
+
+
+weather_url = f"http://api.openweathermap.org/data/2.5/forecast?lat={lat}&lon={lon}&units=metric&appid={API_KEY}"
+        weather_data = requests.get(weather_url).json()
+
+        weather_list = weather_data['list']  
+        weather_list_today = weather_list[:8]
+
+
+        weather_list_df = pd.json_normalize(weather_list_today) 
+        df_flattened_w = pd.json_normalize(weather_list_df['weather'].explode())
+
+        weather_list_df = weather_list_df.drop(columns=['weather'])
+
+        combined_weather_df = pd.concat([weather_list_df, df_flattened_w], axis=1)
+
+        city_info = weather_data['city'] 
+        city_df = pd.json_normalize(city_info)
+        city_df = city_df.rename(columns={'id': 'city_id'}) 
+
+        city_df_repeated = pd.concat([city_df] * len(weather_list_today), ignore_index=True)
+        combined_weather_df_2 = pd.concat([combined_weather_df, city_df_repeated], axis=1)
+    
+        weather_data_final = pd.concat([weather_data_final, combined_weather_df_2], ignore_index=True)

@@ -1,0 +1,18 @@
+"""
+NOTE: Scratchpad blocks are used only for experimentation and testing out code.
+The code written here will not be executed as part of the pipeline.
+"""
+from sqlalchemy import create_engine
+import pandas as pd
+
+trino_host = 'host.docker.internal'
+trino_port = '8080'
+trino_catalog = 'datalake'
+trino_schema = 'raw'
+trino_user = 'admin'
+
+    
+engine = create_engine(f'trino://{trino_user}@{trino_host}:{trino_port}/{trino_catalog}/{trino_schema}')
+sql = 'SELECT * FROM weather_data LIMIT 100'
+
+df = pd.read_sql(sql, engine)

@@ -1,0 +1,21 @@
+artifact_path: models
+flavors:
+  python_function:
+    data: model.xgb
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.xgboost
+    python_version: 3.10.16
+  xgboost:
+    code: null
+    data: model.xgb
+    model_class: xgboost.core.Booster
+    model_format: xgb
+    xgb_version: 3.0.0
+mlflow_version: 2.21.3
+model_size_bytes: 262073
+model_uuid: 76f02bb8b6c7472e96a01f38927314fb
+prompts: null
+run_id: edfbc2c6eb7e4f1d9600086b3a2256c2
+utc_time_created: '2025-04-24 06:58:10.088172'

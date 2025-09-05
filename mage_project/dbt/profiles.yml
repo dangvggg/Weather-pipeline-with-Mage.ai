@@ -1,0 +1,27 @@
+# https://docs.getdbt.com/docs/core/connect-data-platform/profiles.yml
+
+test_dbt:
+  target: prod
+  outputs:
+    dev:
+      type: trino
+      method: none
+      user: admin
+      password: none
+      host: localhost
+      port: 8080
+      schema: datalake.landing_zone
+      database: datalake
+      threads: 4
+
+    prod:
+      type: trino
+      method: none
+      user: admin
+      password: none
+      host: localhost
+      port: 8080
+      schema: datalake.raw
+      database: datalake
+      threads: 4
+

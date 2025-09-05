@@ -1,0 +1,5 @@
+--target prod
+--select dim_location
+--select dim_weather_status
+--select fact_pollution
+--select fact_weather

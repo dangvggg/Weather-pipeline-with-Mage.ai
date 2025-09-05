@@ -1,0 +1,71 @@
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split, TimeSeriesSplit
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import mean_squared_error, r2_score, mean_absolute_error
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+if 'transformer' not in globals():
+    from mage_ai.data_preparation.decorators import transformer
+if 'test' not in globals():
+    from mage_ai.data_preparation.decorators import test
+
+
+@transformer
+def transform(data, *args, **kwargs):
+    """
+    Template code for a transformer block.
+
+    Add more parameters to this function if this block has multiple parent blocks.
+    There should be one parameter for each output variable from each parent block.
+
+    Args:
+        data: The output from the upstream parent block
+        args: The output from any additional upstream blocks (if applicable)
+
+    Returns:
+        Anything (e.g. data frame, dictionary, array, int, str, etc.)
+    """
+    df = pd.DataFrame(data)
+    # Specify your transformation logic here
+    print("Original Data:")
+    print(df.head())
+    print("\nData Info:")
+    print(df.info())
+    print("\nDescriptive Statistics:")
+    print(df.describe())
+
+    # Check for missing values
+    print("\nMissing Values:")
+    print(df.isnull().sum())
+    df['datetime'] = pd.to_datetime(df['dt_txt'])
+    df['date'] = df['datetime'].dt.date
+    df['year'] = df['datetime'].dt.year
+    df['month'] = df['datetime'].dt.month
+    df['day'] = df['datetime'].dt.day
+    df['hour'] = df['datetime'].dt.hour
+    df['dayofweek'] = df['datetime'].dt.dayofweek  # Day of week (0=Monday, 6=Sunday)
+    df = df.drop(['dt_txt', 'datetime'], axis=1)
+
+    df = df.sort_values(by=['date', 'hour', 'name'])
+
+    df_encoded = pd.get_dummies(df, columns=['name'], drop_first=True)
+
+    # Visualize correlations
+    plt.figure(figsize=(8, 5))
+    correlation_matrix = df_encoded.drop(['date'], axis=1).corr()
+    sns.heatmap(correlation_matrix, annot=True, cmap='coolwarm', fmt='.2f')
+    plt.title('Feature Correlation Matrix')
+    plt.tight_layout()
+    plt.savefig('correlation_matrix.png')
+    "/home/src/mage_project/vietnam_cities.csv"
+    return 0
+
+
+@test
+def test_output(output, *args) -> None:
+    """
+    Template code for testing the output of the block.
+    """
+    assert output is not None, 'The output is undefined'
